@@ -1,0 +1,49 @@
+# TabTPS for Pumpkin. Profiles are checked from top to bottom.
+# Custom permissions: tabtps:profile.<name>.
+# First matching permission wins. Use permission = "" only on the final profile.
+# Colors: Minecraft names or "#RRGGBB". Pairs define numeric gradients.
+# TPS for the three displays: current, 5s, 1m, 5m or 15m.
+# Until a full window has elapsed at the current tick rate, use Pumpkin's estimate.
+tps_window = "1m"
+
+[themes.default]
+text = "gray"
+secondary = "white"
+good = ["green", "dark_green"]
+medium = ["gold", "yellow"]
+low = ["red", "gold"]
+
+[[profiles]]
+permission = "tabtps:defaultdisplay"
+fill = "MSPT" # MSPT, TPS, REVERSE_MSPT, REVERSE_TPS
+division = "NOTCHED_20" # PROGRESS, NOTCHED_6, NOTCHED_10, NOTCHED_12 or NOTCHED_20
+colors = ["GREEN", "YELLOW", "RED"] # good, medium, low
+
+# Each channel can have its own update interval (50..60000 ms), separator and theme.
+# Anyone matching this profile can see the modules listed below.
+# Reserve memory and cpu for a suitably restricted profile.
+# Supported modules: tps, mspt, ping, players, memory (host RAM), cpu (logical CPUs).
+[profiles.tab]
+allow = true
+enable_on_login = false
+update_ms = 250
+theme = "default"
+separator = " "
+header = []
+modules = ["tps", "mspt"] # TAB footer
+
+[profiles.bossbar]
+allow = true
+enable_on_login = false
+update_ms = 250
+theme = "default"
+separator = " "
+modules = ["tps", "mspt", "ping"]
+
+[profiles.actionbar]
+allow = true
+enable_on_login = false
+update_ms = 250
+theme = "default"
+separator = " "
+modules = ["tps", "mspt", "ping"]

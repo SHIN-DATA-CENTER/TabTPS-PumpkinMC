@@ -1,0 +1,24 @@
+[package]
+name = "tabtps"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "TabTPS monitoring for Pumpkin"
+repository = "https://github.com/SHIN-DATA-CENTER/TabTPS-PumpkinMC"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+toml = "0.9"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+pumpkin-plugin-api = "=0.3.0"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = "debuginfo"
